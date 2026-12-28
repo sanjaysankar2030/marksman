@@ -4,19 +4,20 @@
 #include "readFile.h"
 
 
-/* typedef struct{ */
-/*   /\* char[BUFFER_SIZE] buffer; *\/ */
-/*   FileData data; */
-/*   DWORD bytesRead ; */
+// typedef struct{
+//   /* char[BUFFER_SIZE] buffer; */
+//   FileData data;
+//   DWORD bytesRead ;
+// 
+// }FileRead;
+// 
+// typedef struct{
+//   char* data;
+//   size_t count;
+//   size_t capacity;
+// }FileData
 
-/* }FileRead; */
-
-/* typedef struct{ */
-/*   char* data; */
-/*   size_t count; */
-/*   size_t capacity; */
-/* }FileData */
-
+// Or instead we can use the winapi to find the size of the file to read and then read it
 
 
 FileData readFile(char* fileName){

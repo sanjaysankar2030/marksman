@@ -4,3 +4,13 @@ build:
 
 run : build
 	main.exe
+
+add:
+	git add .
+
+commit: add
+	git commit -m "$(msg)"
+
+push: add 
+	git commit -m "$(msg)"
+	git push -u origin main
