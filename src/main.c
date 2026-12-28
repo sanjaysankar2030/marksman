@@ -1,11 +1,23 @@
 #include<stdio.h>
 #include"readFile.h"
+#include"raylib.h"
 
 int main(){
-  FileData buf;
-  buf= readFile("E:/Projects/emdi/src/example.md");
-  printf("%s\n",buf.buf);
-  printf("%d",buf.bytesRead);
+  FileData file = readFile("E:/Projects/tremblenull/content/posts/understanding-tcp.md");
+  printf("%s",file.buf);
+  InitWindow(800, 600, "Hello Raylib");
+
+  while (!WindowShouldClose())
+    {
+      BeginDrawing();
+      ClearBackground(RAYWHITE);
+
+      DrawText(file.buf, 300, 280, 30, BLACK);
+
+      EndDrawing();
+    }
+
+  CloseWindow();
   return 0;
 }
 
