@@ -43,7 +43,7 @@ Font font = LoadFontEx(
 	CloseWindow();
     }
     BeginDrawing();
-    ClearBackground((Color){24,24,24});
+    ClearBackground((Color){24,24,24,24});
     DrawTextEx(font,
 	       "CTRL-Q to Quit",
 	       (Vector2){10.f,18.f},
