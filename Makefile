@@ -6,7 +6,8 @@ RAYLIB = -L C:/raylib/tcc/lib
 LIBS = -lraylib -lopengl32 -lgdi32 -lwinmm -luser32 -lshell32
 
 TARGET = bin/main.exe
-SRC = src/main.c src/readFile.c
+SRC = src/main.c src/readFile.c src/renderer.c
+
 
 all: $(TARGET)
 
