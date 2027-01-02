@@ -1,4 +1,5 @@
 #include<stdio.h>
+#include<string.h>
 #include"raylib.h"
 #include"readFile.h"
 
@@ -47,18 +48,18 @@ int keyLogging(char* text,int** letterCount){
 
 int initKeyBinds(char* text,int* letterCount){
     // Key Logger
-    keyLogging(text,&letterCount);
+    /* keyLogging(text,&letterCount); */
 
-    if (IsKeyPressed(KEY_ENTER) && *letterCount < BUFFER_SIZE) {
-      text[*letterCount] = '\n';
-      (*letterCount)++;
-      text[*letterCount] = '\0';
-    }
-    if (IsKeyPressed(KEY_BACKSPACE) ) {
-      (*letterCount)--;
-      if (*letterCount < 0) *letterCount = 0;
-      text[*letterCount] = '\0';
-    }
+    /* if (IsKeyPressed(KEY_ENTER) && *letterCount < BUFFER_SIZE) { */
+    /*   text[*letterCount] = '\n'; */
+    /*   (*letterCount)++; */
+    /*   text[*letterCount] = '\0'; */
+    /* } */
+    /* if (IsKeyPressed(KEY_BACKSPACE) ) { */
+    /*   (*letterCount)--; */
+    /*   if (*letterCount < 0) *letterCount = 0; */
+    /*   text[*letterCount] = '\0'; */
+    /* } */
     if(IsKeyDown(KEY_LEFT_CONTROL)&&IsKeyPressed(KEY_Q)){
       EndDrawing();
       CloseWindow();
@@ -67,9 +68,14 @@ int initKeyBinds(char* text,int* letterCount){
   return 0;
 }
 
-int drawCanvas(Font font){
+int drawCanvas(Font font,char* fileName){
   char text[BUFFER_SIZE + 1] ="\0";
   int letterCount = 0;
+
+  FileData file = readFile(fileName);
+  strcpy(text,file.buf);
+
+
 
   while(!WindowShouldClose()){
     initKeyBinds(text ,&letterCount);

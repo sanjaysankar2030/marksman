@@ -2,5 +2,5 @@
 #define RENDERER_H
 
 
-int drawCanvas(Font font);
+int drawCanvas(Font font,char* fileName);
 #endif

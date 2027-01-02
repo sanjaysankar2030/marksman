@@ -2,18 +2,23 @@
 #include"readFile.h"
 #include"raylib.h"
 #include"renderer.h"
+#include"fileDialog.h"
 
-int main(){
-  SetConfigFlags(FLAG_WINDOW_RESIZABLE); 
-  InitWindow(1200,720,"Text Input");
+int main(int argc, char* argv[]){
+  const int screenWidth=1200;
+  const int screenHeight=720;
+  SetConfigFlags(FLAG_WINDOW_RESIZABLE);
+  InitWindow(screenWidth,screenHeight,"Text Input");
 
   Font font = LoadFontEx(
-			 "f:/Projects/marksman/resources/IosevkaCharon-Regular.ttf",
+			 "e:/Projects/marksman/resources/IosevkaCharon-Regular.ttf",
 			 100,
 			 NULL,
 			 0
 			 );
-  drawCanvas(font);
+
+  char* sfname = fileDialog();
+  drawCanvas(font, sfname);
   CloseWindow();
   return 0;
 }
